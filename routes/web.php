@@ -249,10 +249,6 @@ Route::post('/programacion/mail/{fecha}', [PrograMailController::class, 'enviarP
     ->middleware(['auth', 'can:navbar.audiencias.editable'])
     ->name('programacion.mail');
 
-// TEST
-Route::get('/preview/progra/{fecha?}', [PrograMailController::class, 'preview'])
-    ->name('preview.progra');
-
 Route::get('/ttypp', [TurnoController::class, 'ttyppWelcome'])->name('ttypp.welcome');
 
 /*
