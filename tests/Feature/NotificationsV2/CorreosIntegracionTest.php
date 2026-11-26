@@ -347,5 +347,5 @@ test('el notifier reemplaza una plantilla antigua reactivada con una nueva versi
 test('las rutas de preview de notificaciones devuelven 404', function (string $path) {
     $this->get('/preview/notificaciones-v2/'.$path)->assertNotFound();
     expect(Route::has('preview.notifications-v2.'.$path))->toBeFalse()
-        ->and(Route::has('preview.progra'))->toBeTrue();
+        ->and(Route::has('preview.progra'))->toBeFalse();
 })->with(['demo', 'ttypp-listado', 'turno-asignado', 'turno2-acd', 'ausentismo-resumen', 'user-status', 'bitacora-pruebas']);
