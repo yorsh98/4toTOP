@@ -417,24 +417,4 @@ class PrograMailController extends Controller
             return back()->with('error', 'Fallo de envio en difusion. Contacta al administrador del sistema.');
         }
     }
-
-    /** ================== Vista previa navegador ================== */
-    public function preview(?string $fecha = null)
-    {
-        $fecha = $fecha && validator(['fecha' => $fecha], ['fecha' => 'date_format:Y-m-d'])->passes()
-            ? $fecha : Carbon::now('America/Santiago')->toDateString();
-        $data = $this->buildDataForMail($fecha);
-
-        return response()->view('emails.programacion-diaria-html', [
-            'fechaHuman' => Carbon::parse($fecha, 'America/Santiago')->isoFormat('dddd D [de] MMMM YYYY'),
-            'juicios' => $data['juicios'],
-            'lecturas' => $data['lecturas'],
-            'cortas' => $data['cortas'],
-            'juecesAusentes' => $data['juecesAusentes'],
-            'turno1' => $data['turno1'] ?? null,
-            'turno2' => $data['turno2'] ?? null,
-            'turno3' => $data['turno3'] ?? null,
-            // Si quieres previsualizar firmas aquí, pasa 'firmaHtml' a la vista también
-        ]);
-    }
 }

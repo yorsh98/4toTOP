@@ -54,10 +54,10 @@ it('limits lectura batches and ignores invalid daily dates and filters', functio
         ->call('setFiltro', 'Juicio Oral')->assertSet('filtro', 'Juicio Oral');
 });
 
-it('keeps the public export and preview available and tolerates an invalid date', function () {
+it('keeps the public export available, removes the preview and tolerates an invalid date', function () {
     $this->get(route('audiencias.export.diaria', ['fecha' => '2026-08-06']))
         ->assertDownload('Programacion_4TOP_2026-08-06.xlsx');
-    $this->get(route('preview.progra', ['fecha' => 'invalid']))->assertSuccessful();
+    $this->get('/preview/progra/2026-08-06')->assertNotFound();
     $this->get('/progra?fecha=invalid')->assertSuccessful();
 });
 

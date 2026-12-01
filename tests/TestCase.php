@@ -31,7 +31,7 @@ abstract class TestCase extends BaseTestCase
             throw new RuntimeException("Unsafe testing database for sqlite connection: [{$database}]. Use ':memory:' or a test-dedicated database.");
         }
 
-        if ($database === '' || ! str_ends_with($database, '_test')) {
+        if ($database === '' || ! preg_match('/_test(_\d+)?$/', $database)) {
             throw new RuntimeException("Unsafe testing database for [{$connection}] connection: [{$database}]. Configure a dedicated database ending in '_test'.");
         }
     }
