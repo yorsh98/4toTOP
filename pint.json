@@ -1,0 +1,12 @@
+{
+    "preset": "laravel",
+    "exclude": [
+        "deepseekVideo",
+        "opencodevideo",
+        "brag-output",
+        "brag-output-2026-10-16-152145",
+        "build",
+        "capturas",
+        "screenshots-portafolio"
+    ]
+}
