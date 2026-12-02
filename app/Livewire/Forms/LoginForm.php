@@ -74,12 +74,7 @@ class LoginForm extends Form
      */
     protected function ensureIsNotRateLimited(): void
     {
-        $emailKey = $this->throttleKey();
-        $ipBlockKey = $this->ipThrottleKey().':blocked';
-        $seconds = max(
-            RateLimiter::tooManyAttempts($emailKey, 5) ? RateLimiter::availableIn($emailKey) : 0,
-            RateLimiter::availableIn($ipBlockKey),
-        );
+        $seconds = max($this->emailLockSeconds(), $this->lockoutSeconds());
 
         if ($seconds <= 0) {
             return;
@@ -95,6 +90,24 @@ class LoginForm extends Form
         ]);
     }
 
+    /**
+     * Seconds during which this browser cannot log in with any email.
+     */
+    public function lockoutSeconds(): int
+    {
+        return max(0,
+            RateLimiter::availableIn($this->sessionBlockKey()),
+            RateLimiter::availableIn($this->ipThrottleKey().':blocked'),
+        );
+    }
+
+    private function emailLockSeconds(): int
+    {
+        $key = $this->throttleKey();
+
+        return RateLimiter::tooManyAttempts($key, 5) ? RateLimiter::availableIn($key) : 0;
+    }
+
     private function recordFailedAttempt(): void
     {
         RateLimiter::hit($this->throttleKey());
@@ -104,6 +117,19 @@ class LoginForm extends Form
         if (RateLimiter::hit($ipKey, 60) === 20) {
             RateLimiter::hit($ipKey.':blocked', 60);
         }
+
+        // El navegador que alcanza un bloqueo queda bloqueado para cualquier email.
+        // hit() no renueva el plazo de una clave vigente.
+        $seconds = max($this->emailLockSeconds(), $this->lockoutSeconds());
+
+        if ($seconds > 0) {
+            RateLimiter::hit($this->sessionBlockKey(), $seconds);
+        }
+    }
+
+    private function sessionBlockKey(): string
+    {
+        return 'login:session:'.session()->getId();
     }
 
     private function ipThrottleKey(): string
