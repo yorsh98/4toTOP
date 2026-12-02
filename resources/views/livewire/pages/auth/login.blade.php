@@ -13,8 +13,12 @@ new #[Layout('layouts.guest')] class extends Component
      */
     public function login(): void
     {
-        $this->validate();
-        $this->form->authenticate();
+        try {
+            $this->validate();
+            $this->form->authenticate();
+        } finally {
+            $this->form->password = '';
+        }
         Session::regenerate();
         $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
     }

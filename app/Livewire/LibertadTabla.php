@@ -21,7 +21,7 @@ class LibertadTabla extends Component
 
     public string $filtroAnio = '';
 
-    public int $perPage = 10;
+    public ?int $perPage = 10;
 
     public string $sortField = 'id';
 
@@ -340,7 +340,7 @@ class LibertadTabla extends Component
             Gate::authorize('libertades.ver');
         }
 
-        $this->perPage = in_array($this->perPage, [10, 25, 50, 100], true) ? $this->perPage : 10;
+        $this->perPage = in_array($this->perPage ?? null, [10, 25, 50, 100], true) ? $this->perPage : 10;
         $this->sortField = in_array($this->sortField, ['id', 'Numentregado', 'año', 'CausaAsig', 'UserSolicitante', 'UserDirigido', 'updated_at'], true) ? $this->sortField : 'id';
         $this->sortDirection = in_array($this->sortDirection, ['asc', 'desc'], true) ? $this->sortDirection : 'desc';
         $this->filtroAnio = $this->filtroAnio === '' || preg_match('/^\d{4}$/D', $this->filtroAnio) ? $this->filtroAnio : '';

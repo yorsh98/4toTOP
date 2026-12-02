@@ -17,7 +17,7 @@ class Ausentismo extends Component
     // Filtros/UI
     public string $q = '';
 
-    public int $perPage = 10;
+    public ?int $perPage = 10;
 
     protected $paginationTheme = 'bootstrap';
 
@@ -182,6 +182,8 @@ class Ausentismo extends Component
     public function render()
     {
         Gate::authorize('ausentismo.ver');
+
+        $this->perPage ??= 10;
 
         // Vigentes o futuras: término hoy o más adelante (excluye terminadas)
         $hoy = now()->toDateString();

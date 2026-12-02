@@ -33,7 +33,7 @@ class InsumosGestionPage extends Component
 
     public ?int $directInsumoId = null;
 
-    public int $directCantidad = 1;
+    public ?int $directCantidad = null;
 
     public string $directObservacion = '';
 
@@ -44,6 +44,8 @@ class InsumosGestionPage extends Component
     public function mount(): void
     {
         Gate::authorize('insumos.gestionar');
+
+        $this->directCantidad = 1;
     }
 
     public function seleccionarSolicitud(int $solicitudId): void

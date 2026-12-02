@@ -30,7 +30,7 @@ class BitacoraPruebasPage extends Component
 
     public string $fechaDia = '';
 
-    public int $numeroDia = 1;
+    public ?int $numeroDia = null;
 
     public string $destinatarioUno = '';
 
@@ -44,6 +44,8 @@ class BitacoraPruebasPage extends Component
     public function mount(): void
     {
         Gate::authorize('bitacora_pruebas.ver');
+
+        $this->numeroDia = 1;
     }
 
     protected function rules(): array

@@ -2,21 +2,18 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Attributes\TypedUrl;
 use Livewire\Attributes\Layout;
 
 #[Layout('layouts.in')]
 class ServiciosMapaPublicPage extends ServiciosMapaPage
 {
+    #[TypedUrl(as: 'piso', history: true)]
+    public int $piso = 8;
+
     public function render()
     {
         return view('livewire.servicios-mapa-publica', parent::render()->getData());
-    }
-
-    protected function queryString(): array
-    {
-        return [
-            'piso' => ['history' => true],
-        ];
     }
 
     public function boot(): void
@@ -27,12 +24,6 @@ class ServiciosMapaPublicPage extends ServiciosMapaPage
     public function mount(): void
     {
         $this->publicMode = true;
-
-        $piso = request()->integer('piso', 8);
-
-        if (in_array($piso, [7, 8, 9], true)) {
-            $this->piso = $piso;
-        }
 
         $this->search = trim((string) request()->query('search', ''));
 
