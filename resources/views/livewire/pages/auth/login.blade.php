@@ -2,11 +2,20 @@
 use App\Livewire\Forms\LoginForm;
 use Illuminate\Support\Facades\Session;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Locked;
 use Livewire\Volt\Component;
 
 new #[Layout('layouts.guest')] class extends Component
 {
     public LoginForm $form;
+
+    #[Locked]
+    public int $lockSeconds = 0;
+
+    public function mount(): void
+    {
+        $this->lockSeconds = $this->form->lockoutSeconds();
+    }
 
     /**
      * Handle an incoming authentication request.
@@ -18,6 +27,7 @@ new #[Layout('layouts.guest')] class extends Component
             $this->form->authenticate();
         } finally {
             $this->form->password = '';
+            $this->lockSeconds = $this->form->lockoutSeconds();
         }
         Session::regenerate();
         $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
@@ -29,7 +39,32 @@ new #[Layout('layouts.guest')] class extends Component
     @if (session('status'))
         <div class="fo-alert fo-auth-status" role="status">{{ session('status') }}</div>
     @endif
-    <form class="fo-auth-form" wire:submit="login">
+    <form class="fo-auth-form" wire:submit="login" x-data="{
+        left: 0,
+        timer: null,
+        countdown(seconds) {
+            clearInterval(this.timer);
+            const end = Date.now() + seconds * 1000;
+            const tick = () => {
+                this.left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+                if (! this.left) clearInterval(this.timer);
+            };
+            tick();
+            if (this.left) this.timer = setInterval(tick, 250);
+        },
+        init() {
+            this.countdown(this.$wire.lockSeconds);
+            this.$wire.$watch('lockSeconds', (seconds) => this.countdown(seconds));
+        },
+        destroy() {
+            clearInterval(this.timer);
+        },
+    }">
+        @if ($lockSeconds > 0)
+            <p class="fo-alert" role="status" data-login-lock x-show="left > 0">
+                <span>Inicio de sesión bloqueado por demasiados intentos. <span aria-live="off">Podrás reintentar en <span x-text="left">{{ $lockSeconds }}</span> segundos.</span></span>
+            </p>
+        @endif
         <div>
             <label class="fo-label" for="email">{{ __('auth.email') }}</label>
             <input class="fo-input" wire:model="form.email" id="email" type="email" name="email" required autofocus autocomplete="username" aria-invalid="{{ $errors->has('form.email') ? 'true' : 'false' }}" @error('form.email') aria-describedby="email-error" @enderror>
@@ -47,7 +82,7 @@ new #[Layout('layouts.guest')] class extends Component
         @if (Route::has('password.request'))
             <a class="fo-auth-link" href="{{ route('password.request') }}" wire:navigate>{{ __('auth.forgot_password') }}</a>
         @endif
-        <button class="fo-btn fo-btn--primary" type="submit">{{ __('auth.login') }}</button>
+        <button class="fo-btn fo-btn--primary" type="submit" @disabled($lockSeconds > 0) x-bind:disabled="left > 0">{{ __('auth.login') }}</button>
         @if (Route::has('register'))
             <p>¿No tienes cuenta? <a class="fo-auth-link" href="{{ route('register') }}" wire:navigate>Crear una cuenta</a></p>
         @endif
