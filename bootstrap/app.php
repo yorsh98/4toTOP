@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\PublicBackButtonCache;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\ValidateOrigin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->prepend(PublicBackButtonCache::class);
-        $middleware->web(append: [
+        $middleware->web(prepend: [ValidateOrigin::class], append: [
             EnsureAccountIsActive::class,
             SecurityHeaders::class,
         ]);

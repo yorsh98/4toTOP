@@ -27,7 +27,7 @@ class InsumosInventarioPage extends Component
 
     public string $unidad_medida = 'UN';
 
-    public int $stock_minimo = 15;
+    public ?int $stock_minimo = null;
 
     public string $search = '';
 
@@ -38,13 +38,16 @@ class InsumosInventarioPage extends Component
 
     public ?int $reposicionSectorId = null;
 
-    public int $reposicionCantidad = 1;
+    public ?int $reposicionCantidad = null;
 
     public string $reposicionObservacion = '';
 
     public function mount(): void
     {
         Gate::authorize('insumos.inventario');
+
+        $this->stock_minimo = 15;
+        $this->reposicionCantidad = 1;
     }
 
     public function updatedSearch(): void

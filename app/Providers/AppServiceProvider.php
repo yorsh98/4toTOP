@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Livewire\HandleTypedUpdates;
 use App\Models\Guias;
 use App\NotificationsV2\Application\Contracts\ChannelSender;
 use App\NotificationsV2\Application\Contracts\NotificationOrchestrator;
@@ -21,6 +22,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
+use Livewire\Mechanisms\HandleComponents\HandleComponents;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 
@@ -33,6 +35,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->booting(fn () => $this->app->singleton(HandleComponents::class, HandleTypedUpdates::class));
+
         $this->app->bind(PlanoMurosRepository::class, ArchivoPlanoMurosRepository::class);
         $this->app->bind(NotificationOrchestrator::class, DatabaseNotificationOrchestrator::class);
         $this->app->bind(RecipientResolver::class, CatalogRecipientResolver::class);

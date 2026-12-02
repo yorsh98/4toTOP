@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Livewire\Attributes\TypedUrl;
 use App\Models\buscadorsentencias;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -14,7 +15,8 @@ class BuscadorSentenciasTabla extends Component
 
     public string $filtroInstancia = '';
 
-    public int $perPage = 10;
+    #[TypedUrl(as: 'perPage', history: true, except: 10)]
+    public ?int $perPage = 10;
 
     public string $sortField = 'fecha_decision';
 
@@ -26,7 +28,6 @@ class BuscadorSentenciasTabla extends Component
     protected $queryString = [
         'search' => ['except' => ''],
         'filtroInstancia' => ['except' => ''],
-        'perPage' => ['except' => 10],
         'sortField' => ['except' => 'fecha_decision'],
         'sortDirection' => ['except' => 'desc'],
     ];
@@ -77,7 +78,7 @@ class BuscadorSentenciasTabla extends Component
             ->pluck('instancia')
             ->values();
 
-        $this->perPage = in_array($this->perPage, [10, 25, 50, 100], true) ? $this->perPage : 10;
+        $this->perPage = in_array($this->perPage ?? null, [10, 25, 50, 100], true) ? $this->perPage : 10;
         $this->sortField = in_array($this->sortField, ['ruc', 'rit', 'ano', 'nombre_partes', 'materia', 'fecha_decision', 'glosa_decision', 'juez', 'instancia'], true) ? $this->sortField : 'fecha_decision';
         $this->sortDirection = in_array($this->sortDirection, ['asc', 'desc'], true) ? $this->sortDirection : 'desc';
         $this->search = mb_substr($this->search, 0, 100);

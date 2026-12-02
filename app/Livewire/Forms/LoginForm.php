@@ -31,7 +31,7 @@ class LoginForm extends Form
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt($this->only(['email', 'password']), $this->remember)) {
-            RateLimiter::hit($this->throttleKey());
+            $this->recordFailedAttempt();
 
             throw ValidationException::withMessages([
                 'form.email' => trans('auth.failed'),
@@ -41,7 +41,7 @@ class LoginForm extends Form
         $user = Auth::user();
         if ($user?->isRejected()) {
             Auth::logout();
-            RateLimiter::hit($this->throttleKey());
+            $this->recordFailedAttempt();
 
             throw ValidationException::withMessages([
                 'form.email' => 'Tu cuenta fue rechazada por un administrador.',
@@ -50,7 +50,7 @@ class LoginForm extends Form
 
         if (! $user?->isApproved()) {
             Auth::logout();
-            RateLimiter::hit($this->throttleKey());
+            $this->recordFailedAttempt();
 
             throw ValidationException::withMessages([
                 'form.email' => 'Tu cuenta está pendiente de aprobación por un administrador.',
@@ -59,7 +59,7 @@ class LoginForm extends Form
 
         if ($user?->isSuspended()) {
             Auth::logout();
-            RateLimiter::hit($this->throttleKey());
+            $this->recordFailedAttempt();
 
             throw ValidationException::withMessages([
                 'form.email' => 'Tu cuenta se encuentra suspendida. Contacta al administrador.',
@@ -74,13 +74,18 @@ class LoginForm extends Form
      */
     protected function ensureIsNotRateLimited(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        $emailKey = $this->throttleKey();
+        $ipBlockKey = $this->ipThrottleKey().':blocked';
+        $seconds = max(
+            RateLimiter::tooManyAttempts($emailKey, 5) ? RateLimiter::availableIn($emailKey) : 0,
+            RateLimiter::availableIn($ipBlockKey),
+        );
+
+        if ($seconds <= 0) {
             return;
         }
 
         event(new Lockout(request()));
-
-        $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
             'form.email' => trans('auth.throttle', [
@@ -88,6 +93,22 @@ class LoginForm extends Form
                 'minutes' => ceil($seconds / 60),
             ]),
         ]);
+    }
+
+    private function recordFailedAttempt(): void
+    {
+        RateLimiter::hit($this->throttleKey());
+
+        $ipKey = $this->ipThrottleKey();
+
+        if (RateLimiter::hit($ipKey, 60) === 20) {
+            RateLimiter::hit($ipKey.':blocked', 60);
+        }
+    }
+
+    private function ipThrottleKey(): string
+    {
+        return 'login:ip:'.request()->ip();
     }
 
     /**
