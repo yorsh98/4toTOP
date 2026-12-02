@@ -40,3 +40,7 @@ yarn-error.log
 /.codex/
 /capturas/
 .DS_Store
+
+#Documentacion interna y auditorias: no se publica
+/docs/
+/issues.md
