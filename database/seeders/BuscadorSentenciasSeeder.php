@@ -12,7 +12,7 @@ class BuscadorSentenciasSeeder extends Seeder
 {
     public function run(): void
     {
-        $path = database_path('seeders/data/sentencias_para_el_buscador.xlsx');
+        $path = database_path('seeders/private/sentencias_para_el_buscador.xlsx');
 
         if (! file_exists($path)) {
             throw new \RuntimeException("No se encontró el archivo XLSX en: {$path}");

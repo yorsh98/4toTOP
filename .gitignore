@@ -44,3 +44,7 @@ yarn-error.log
 #Documentacion interna y auditorias: no se publica
 /docs/
 /issues.md
+
+#Datos reales para seeders (correos, causas): no se publican
+/database/seeders/private/
+/database/seeders/data/
