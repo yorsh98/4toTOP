@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\PublicBackButtonCache;
+use App\Http\Middleware\RustPublicReads;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\ValidateOrigin;
 use Illuminate\Foundation\Application;
@@ -19,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(prepend: [ValidateOrigin::class], append: [
             EnsureAccountIsActive::class,
             SecurityHeaders::class,
+            RustPublicReads::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

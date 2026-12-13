@@ -1,0 +1,75 @@
+etapa,estado,metodo,ruta,nombre,accion_php,middleware
+3,pendiente,GET|HEAD,/,welcome,App\Http\Controllers\TurnoController@enviarTurno,web
+4,pendiente,GET|HEAD,/AdmAudv,AdmAudv,App\Http\Controllers\AdmAudvController@index,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.audiencias.visible
+4,pendiente,GET|HEAD,/Monitor,Monitor,App\Http\Controllers\MonitorController@index,web
+5,pendiente,GET|HEAD,/SistOficioLibertades,SistOficioLibertades.index,App\Http\Controllers\SistOficioLibertadesController@index,web
+5,pendiente,POST,/SistOficioLibertades,SistOficioLibertades.store,App\Http\Controllers\SistOficioLibertadesController@store,web
+5,pendiente,GET|HEAD,/SistOficioLibertades/create,SistOficioLibertades.create,App\Http\Controllers\SistOficioLibertadesController@create,web
+5,pendiente,GET|HEAD,/SistOficioLibertades/solicitantes,SistOficioLibertades.solicitantes,App\Http\Controllers\addfuncionarioController@enviarSolicitantes,web
+1,candidato,GET|HEAD,/acc,acc,App\Http\Controllers\accController@index,web
+3,pendiente,GET|HEAD,/addfuncionario,addfuncionario.index,App\Livewire\FuncionariosPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.funcionarios.visible
+4,pendiente,GET|HEAD,/audiencias/export/diaria,audiencias.export.diaria,App\Http\Controllers\AudienciasExportController@diaria,web
+7,pendiente,GET|HEAD,/audios-salas,audios-salas.index,App\Livewire\AudiosSalasPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:audios_salas.ver
+3,pendiente,GET|HEAD,/ausencias,ausencias,App\Http\Controllers\ausenciasController@index,web
+3,pendiente,GET|HEAD,/ausentismo,ausentismo,App\Http\Controllers\ausentismoController@index,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.ausencias.visible
+6,pendiente,GET|HEAD,/backoffice/bitacora-pruebas,bitacora-pruebas.index,App\Livewire\BitacoraPruebasPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.bitacora_pruebas.visible
+7,pendiente,GET|HEAD,/backoffice/convertir-archivos,conversions.backoffice,App\Livewire\BackofficeFileConverterPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.conversiones.visible
+7,pendiente,GET|HEAD,/backoffice/convertir-archivos/registro,conversions.history,App\Livewire\FileConversionHistoryPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:conversiones.ver_registro
+3,pendiente,GET|HEAD,/backoffice/documentos,backoffice.documentos.index,App\Livewire\DocumentosBackofficePage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.documentos.visible
+6,pendiente,GET|HEAD,/backoffice/servicios/inventario,backoffice.servicios.inventario,App\Livewire\ServiciosInventarioPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:servicios.ver
+6,pendiente,GET|HEAD,/backoffice/servicios/inventario/exportar,backoffice.servicios.inventario.exportar,App\Http\Controllers\ServiciosInventarioExportController,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:servicios.ver
+6,pendiente,GET|HEAD,/backoffice/servicios/mapa,backoffice.servicios.mapa,App\Livewire\ServiciosMapaPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:servicios.ver
+4,pendiente,GET|HEAD,/backoffice/ttypp,ttypp.index,App\Livewire\TtyppPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.ttypp.visible
+4,pendiente,GET|HEAD,/backoffice/ttypp/export,ttypp.export,App\Http\Controllers\TtyppExportController,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:ttypp.exportar
+6,pendiente,GET|HEAD,/bitacora-pruebas,bitacora-pruebas.public,App\Livewire\BitacoraPruebasPublicPage,web
+1,candidato,GET|HEAD,/buscadorsentencias,buscadorsentencias,App\Http\Controllers\buscadorsentenciasController@index,web
+2,pendiente,GET|HEAD,/confirm-password,password.confirm,Closure,web + Illuminate\Auth\Middleware\Authenticate
+7,pendiente,GET|HEAD,/conversiones/descargar/{conversion:token},conversions.download,App\Http\Controllers\DownloadConversionController,web
+7,pendiente,GET|HEAD,/convertir-archivos,conversions.public,App\Livewire\PublicFileConverterPage,web
+2,pendiente,GET|HEAD,/csrf-refresh,,Closure,web
+1,candidato,GET|HEAD,/cumpleanos,cumpleanos.index,App\Http\Controllers\CumpleanosController@index,web
+2,pendiente,GET|HEAD,/dashboard,dashboard,Illuminate\Routing\ViewController,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\EnsureEmailIsVerified
+1,candidato,GET|HEAD,/doc,doc,App\Http\Controllers\docController@index,web
+5,pendiente,POST,/enviar-solicitud,enviar-solicitud,App\Http\Controllers\SistOficioLibertadesController@enviarSolicitud,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.oficios_libertades.editable
+2,pendiente,GET|HEAD,/forgot-password,password.request,Closure,web + Illuminate\Auth\Middleware\RedirectIfAuthenticated
+3,pendiente,GET|HEAD,/guias,guias,App\Http\Controllers\guiasController@index,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.guias.visible
+1,candidato,GET|HEAD,/guiastelefonicas,guiastelefonicas,App\Http\Controllers\guiastelefonicasController@index,web
+6,pendiente,GET|HEAD,/insumos/gestion,insumos.gestion,App\Livewire\InsumosGestionPage,web + Illuminate\Auth\Middleware\Authenticate
+6,pendiente,GET|HEAD,/insumos/importaciones,insumos.importaciones,App\Livewire\InsumosImportacionesPage,web + Illuminate\Auth\Middleware\Authenticate
+6,pendiente,GET|HEAD,/insumos/inventario,insumos.inventario,App\Livewire\InsumosInventarioPage,web + Illuminate\Auth\Middleware\Authenticate
+6,pendiente,GET|HEAD,/insumos/notificaciones,insumos.notificaciones,App\Livewire\InsumosNotificacionesPage,web + Illuminate\Auth\Middleware\Authenticate
+6,pendiente,GET|HEAD,/insumos/reportes,insumos.reportes,App\Livewire\InsumosReportesPage,web + Illuminate\Auth\Middleware\Authenticate
+6,pendiente,GET|HEAD,/insumos/solicitudes,insumos.solicitudes,App\Livewire\InsumosSolicitudesPage,web + Illuminate\Auth\Middleware\Authenticate
+8,infraestructura,GET|HEAD,/livewire/livewire.min.js,,Livewire\Mechanisms\FrontendAssets\FrontendAssets@returnJavaScriptAsFile,
+8,infraestructura,GET|HEAD,/livewire/livewire.min.js.map,,Livewire\Mechanisms\FrontendAssets\FrontendAssets@maps,
+8,infraestructura,GET|HEAD,/livewire/preview-file/{filename},livewire.preview-file,Livewire\Features\SupportFileUploads\FilePreviewController@handle,web
+8,infraestructura,POST,/livewire/update,default.livewire.update,Livewire\Mechanisms\HandleRequests\HandleRequests@handleUpdate,web
+8,infraestructura,POST,/livewire/upload-file,livewire.upload-file,Livewire\Features\SupportFileUploads\FileUploadController@handle,"web + Illuminate\Routing\Middleware\ThrottleRequests:60,1"
+2,pendiente,GET|HEAD,/login,login,Closure,web + Illuminate\Auth\Middleware\RedirectIfAuthenticated
+3,pendiente,GET|HEAD,/migraunijud,migraunijud,App\Http\Controllers\migraunijudController@index,web
+5,pendiente,GET|HEAD,/oficiolibertad,oficiolibertad,App\Http\Controllers\oficiolibertadController@index,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.oficios_libertades.visible
+5,pendiente,GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS|QUERY,/oficios,,Illuminate\Routing\RedirectController,web
+1,candidato,GET|HEAD,/proc,proc,App\Http\Controllers\procController@index,web
+2,pendiente,GET|HEAD,/profile,profile,Illuminate\Routing\ViewController,web + Illuminate\Auth\Middleware\Authenticate
+4,pendiente,GET|HEAD,/progra,progra.index,App\Http\Controllers\prograController@index,web
+4,pendiente,POST,/programacion/mail/{fecha},programacion.mail,App\Http\Controllers\PrograMailController@enviarProgramacionPorCorreo,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.audiencias.editable
+2,pendiente,GET|HEAD,/register,register,Closure,web + Illuminate\Auth\Middleware\RedirectIfAuthenticated
+2,pendiente,GET|HEAD,/reset-password/{token},password.reset,Closure,web + Illuminate\Auth\Middleware\RedirectIfAuthenticated
+2,pendiente,GET|HEAD,/seguridad/auditoria,seguridad.auditoria.index,App\Livewire\Security\AuditPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.seguridad.visible
+2,pendiente,GET|HEAD,/seguridad/roles,seguridad.roles.index,App\Livewire\Security\RolesPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.seguridad.visible
+2,pendiente,GET|HEAD,/seguridad/roles/{role}/permisos,seguridad.roles.permissions.edit,App\Livewire\Security\RolePermissionsPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.seguridad.visible
+2,pendiente,GET|HEAD,/seguridad/usuarios-roles,seguridad.users.index,App\Livewire\Security\UsersRolesPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.seguridad.editable
+6,pendiente,GET|HEAD,/servicios/mapa-publico,servicios.mapa-publico,App\Livewire\ServiciosMapaPublicPage,web
+8,infraestructura,GET|HEAD,/storage/{path},storage.local,Closure,
+8,infraestructura,PUT,/storage/{path},storage.local.upload,Closure,
+4,pendiente,GET|HEAD,/tabla2,tabla2,App\Http\Controllers\tabla2Controller@index,web
+4,pendiente,GET|HEAD,/tablas,,App\Http\Controllers\tablasController@index,web
+1,candidato,GET|HEAD,/ttypp,ttypp.welcome,App\Http\Controllers\TurnoController@ttyppWelcome,web
+3,pendiente,GET|HEAD,/turno,turno,App\Livewire\TurnoPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.turnos.visible
+3,pendiente,PATCH,/turno/{id},turno.update,App\Http\Controllers\TurnoController@update,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:navbar.turnos.editable
+8,infraestructura,GET|HEAD,/up,,Illuminate\Foundation\Http\HealthCheck,
+2,pendiente,GET|HEAD,/verify-email,verification.notice,Closure,web + Illuminate\Auth\Middleware\Authenticate
+2,pendiente,GET|HEAD,/verify-email/{id}/{hash},verification.verify,App\Http\Controllers\Auth\VerifyEmailController,"web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Routing\Middleware\ValidateSignature + Illuminate\Routing\Middleware\ThrottleRequests:6,1"
+4,pendiente,GET|HEAD,/visita-carcel,visita-carcel.index,App\Livewire\VisitaCarcelPage,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:visita_carcel.ver
+4,pendiente,GET|HEAD,/visita-carcel/exportar-penales,visita-carcel.exportar-penales,App\Http\Controllers\VisitaCarcelPenalesExportController,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:visita_carcel.gestionar
+4,pendiente,GET|HEAD,/visita-carcel/exportar-por-penal,visita-carcel.exportar-por-penal,App\Http\Controllers\VisitaCarcelExportController,web + Illuminate\Auth\Middleware\Authenticate + Illuminate\Auth\Middleware\Authorize:visita_carcel.gestionar

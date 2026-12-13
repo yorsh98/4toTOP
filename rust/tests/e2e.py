@@ -2,12 +2,14 @@
 
 import os, time, subprocess
 from pathlib import Path
+from urllib.parse import urlsplit
 from contextlib import ExitStack
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 PHP = "http://127.0.0.1:8812"
+BRIDGE = "http://127.0.0.1:8813"
 RUST = "http://127.0.0.1:8811"
 checks = {
     "/guiastelefonicas": (["Contacto Demo", "guia@example.test"], ["RUT-RESERVA"]),
@@ -18,7 +20,7 @@ checks = {
     ),
     "/ttypp?fecha=2025-09-07": (
         ["RIT-DEMO", "Legado"],
-        ["Anterior</span>", "SiguienteDia", "Eliminado", "Preferente"],
+        ["LimitePrevio", "SiguienteDia", "Eliminado", "Preferente"],
     ),
     "/doc": (
         ["Ficha Demo", "Word"],
@@ -43,6 +45,8 @@ def start(stack, args, cwd, url):
             if k in ("PATH", "HOME", "APP_KEY", "TOP_READ_URL")
         }
         env["APP_URL"] = RUST
+    if url == BRIDGE:
+        env["TOP_RUST_READS"] = ",".join(path.split("?")[0][1:] for path in checks)
     proc = subprocess.Popen(args, cwd=cwd, env=env)
     stack.callback(stop, proc)
     for _ in range(60):
@@ -65,21 +69,32 @@ with ExitStack() as stack:
         ROOT / "rust",
         RUST,
     )
+    start(stack, ["php", "-S", "127.0.0.1:8813", "-t", "public"], ROOT, BRIDGE)
     driver = stack.enter_context(sync_playwright())
     browser = driver.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
     stack.callback(browser.close)
     page = browser.new_page()
     page.set_default_timeout(4000)
+
+    def assets(route):
+        path = urlsplit(route.request.url).path
+        if route.request.url.startswith(RUST + "/") and path.startswith(
+            ("/css/", "/img/", "/fonts/")
+        ):
+            response = page.request.get(PHP + path)
+            assert response.ok, path
+            route.fulfill(response=response)
+        elif route.request.url.startswith((RUST + "/", PHP + "/")):
+            route.continue_()
+        else:
+            route.abort()
+
     page.route(
         "**/*",
-        lambda r: (
-            r.continue_()
-            if r.request.url.startswith((RUST + "/", PHP + "/"))
-            else r.abort()
-        ),
+        assets,
     )
     for path, (expected, excluded) in checks.items():
-        for host in (PHP, RUST):
+        for host in (PHP, RUST, BRIDGE):
             response = page.request.get(host + path)
             assert response.status == 200, (host, path, response.status)
             html = response.text()
@@ -88,9 +103,22 @@ with ExitStack() as stack:
             for item in excluded:
                 assert item not in html, (host, path, item)
             assert response.headers["x-content-type-options"] == "nosniff"
+            if host == BRIDGE:
+                assert response.headers.get("x-top-renderer") == "rust", path
+                assert "no-store" in response.headers["cache-control"]
             if host == RUST:
                 assert "no-store" in response.headers["cache-control"]
                 assert page.goto(host + path).ok
+                if path == "/cumpleanos":
+                    assert page.locator("#Image1").evaluate(
+                        "img => img.naturalWidth > 0"
+                    )
+                    assert (
+                        page.locator("#Table1").evaluate(
+                            "t => getComputedStyle(t).borderRadius"
+                        )
+                        == "25px"
+                    )
         print("Paridad de contenido", path, flush=True)
     page.goto(RUST + "/ttypp?fecha=2025-09-07")
     assert page.locator("tbody tr").count() == 2, page.locator("tbody").inner_text()
@@ -126,4 +154,10 @@ with ExitStack() as stack:
         assert page.request.get(RUST + path).status == 404, path
     assert page.request.post(RUST + "/doc").status in (404, 405)
     assert page.request.get(RUST + "/ttypp?fecha[]=nula").status == 200
+    page.set_viewport_size({"width": 390, "height": 844})
+    for path in checks:
+        assert page.goto(RUST + path).ok
+        assert page.evaluate(
+            "document.documentElement.scrollWidth<=window.innerWidth"
+        ), path
     print("OK navegación, filtros, límites de acceso y métodos")

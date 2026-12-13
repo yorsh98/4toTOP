@@ -4,7 +4,7 @@ INSERT INTO funcionarios(nombre,rol,email,fecha_cumpleanos,deleted_at) VALUES
 ('Diciembre','demo','b@example.test','1990-12-22',NULL),
 ('Eliminado','demo','c@example.test','1990-11-22',NOW());
 INSERT INTO ttypp_registros(rit,fecha_asignacion,created_at,jueces,deleted_at) VALUES
-('Anterior',NULL,'2025-09-07 03:59:59',NULL,NULL),
+('LimitePrevio',NULL,'2025-09-07 03:59:59',NULL,NULL),
 ('Legado',NULL,'2025-09-07 04:00:00',NULL,NULL),
 ('SiguienteDia',NULL,'2025-09-08 03:00:00',NULL,NULL),
 ('Eliminado','2025-09-07',NULL,NULL,NOW()),

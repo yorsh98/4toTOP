@@ -12,7 +12,7 @@ class PublicBackButtonCache
     {
         $response = $next($request);
 
-        if ($request->isMethod('GET') && ! $request->user() && $request->routeIs('welcome', 'conversions.public', 'Monitor', 'bitacora-pruebas.public', 'servicios.mapa-publico', 'ttypp.welcome')) {
+        if (! $response->headers->has('X-Top-Renderer') && $request->isMethod('GET') && ! $request->user() && $request->routeIs('welcome', 'conversions.public', 'Monitor', 'bitacora-pruebas.public', 'servicios.mapa-publico', 'ttypp.welcome')) {
             $response->headers->set('Cache-Control', 'no-cache, private');
             $response->headers->remove('Pragma');
             $response->headers->remove('Expires');
