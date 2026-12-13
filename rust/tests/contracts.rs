@@ -70,3 +70,26 @@ fn storage_paths() {
         ("/storage/doc/uno%20dos.docx".into(), "Word".into())
     );
 }
+#[test]
+fn exact_case_number() {
+    for value in ["136/2025", "136 2025", "136—2025", "136–2025", "136-2025"] {
+        assert_eq!(case_number(value), Some((136, 2025)));
+    }
+    for value in ["-2025", "1234567-2025", "1-202", "1-2025x", "1--2025"] {
+        assert_eq!(case_number(value), None);
+    }
+}
+#[test]
+fn restrict_list_parameters() {
+    let q = ListQuery::new(
+        "sortField=rut&sortDirection=unknown&perPage=500&page=0&search=%25_",
+        "nombre_completo",
+        &["nombre_completo"],
+        false,
+    );
+    assert_eq!(
+        (q.field, q.desc, q.size, q.page),
+        ("nombre_completo", false, 10, 1)
+    );
+    assert_eq!(q.pattern(), r"%\%\_%");
+}

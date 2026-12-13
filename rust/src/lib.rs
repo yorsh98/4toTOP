@@ -85,3 +85,83 @@ pub fn document(raw: &str) -> Option<(String, String)> {
         .extend(path.split('/'));
     Some((url.path().into(), label))
 }
+
+pub fn case_number(value: &str) -> Option<(u32, u32)> {
+    let mut normalized = String::new();
+    let mut separator = false;
+    for c in value.trim().chars() {
+        if c.is_whitespace() || matches!(c, '/' | '—' | '–') {
+            if !separator {
+                normalized.push('-');
+            }
+            separator = true;
+        } else {
+            normalized.push(c);
+            separator = false;
+        }
+    }
+    let (rit, year) = normalized.split_once('-')?;
+    if !(1..=6).contains(&rit.len())
+        || year.len() != 4
+        || !rit.bytes().chain(year.bytes()).all(|b| b.is_ascii_digit())
+    {
+        return None;
+    }
+    Some((rit.parse().ok()?, year.parse().ok()?))
+}
+
+pub struct ListQuery {
+    pub field: &'static str,
+    pub desc: bool,
+    pub size: u32,
+    pub page: u32,
+    pub search: String,
+    pub filter: String,
+}
+impl ListQuery {
+    pub fn new(raw: &str, default: &'static str, columns: &[&'static str], desc: bool) -> Self {
+        let params: std::collections::HashMap<_, _> =
+            form_urlencoded::parse(raw.as_bytes()).collect();
+        let get = |key: &str| params.get(key).map(|s| s.as_ref()).unwrap_or("");
+        let field = columns
+            .iter()
+            .copied()
+            .find(|c| *c == get("sortField"))
+            .unwrap_or(default);
+        let size = get("perPage")
+            .parse()
+            .ok()
+            .filter(|n| matches!(n, 10 | 25 | 50 | 100))
+            .unwrap_or(10);
+        let page = get("page").parse::<u32>().unwrap_or(1).clamp(1, 1_000_000);
+        let search = get("search").chars().take(100).collect();
+        let filter = get(if default == "fecha_decision" {
+            "filtroInstancia"
+        } else {
+            "filtroInstitucion"
+        })
+        .to_owned();
+        let desc = match get("sortDirection") {
+            "asc" => false,
+            "desc" => true,
+            _ => desc,
+        };
+        Self {
+            field,
+            desc,
+            size,
+            page,
+            search,
+            filter,
+        }
+    }
+    pub fn pattern(&self) -> String {
+        format!(
+            "%{}%",
+            self.search
+                .replace('\\', "\\\\")
+                .replace('%', "\\%")
+                .replace('_', "\\_")
+        )
+    }
+}

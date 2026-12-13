@@ -1,3 +1,4 @@
+mod list;
 use chrono::{Datelike, Utc};
 use chrono_tz::America::Santiago;
 use cuarto_top::*;
@@ -227,6 +228,12 @@ fn main() -> ExitCode {
                             "Procedimientos del tribunal",
                             documents("procedimiento", "Procedimientos del tribunal").await,
                         )
+                    });
+                    route.get("/guiastelefonicas", async |req: Request| {
+                        render("Guías telefónicas", list::show(req, false).await)
+                    });
+                    route.get("/buscadorsentencias", async |req: Request| {
+                        render("Buscador de sentencias", list::show(req, true).await)
                     });
                     route.get("/acc", async || render("Accesos directos", links().await));
                 })
