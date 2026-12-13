@@ -1,0 +1,17 @@
+[package]
+name = "cuarto-top"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[dependencies]
+laravel-rust = { version = "=0.3.0", default-features = false }
+chrono = "0.4"
+chrono-tz = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio","mysql","chrono","tls-rustls"] }
+form_urlencoded = "1"
+url = "2"
+
+[profile.dev]
+debug = 0

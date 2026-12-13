@@ -1,0 +1,53 @@
+use chrono::NaiveDate;
+use cuarto_top::*;
+fn date(s: &str) -> NaiveDate {
+    s.parse().unwrap()
+}
+#[test]
+fn leap_birthday() {
+    let born = date("1984-02-29");
+    assert_eq!(celebrate(born, 2025), date("2025-02-28"));
+    assert_eq!(celebrate(born, 2024), date("2024-02-29"));
+}
+#[test]
+fn untrusted_date_falls_back() {
+    let now = date("2025-03-03");
+    for q in [
+        "",
+        "fecha[]=x",
+        "fecha=2025-02-29",
+        "fecha=2024-1-1",
+        "fecha=2025-10-10&fecha=x",
+        "fecha=2026-01-02%00",
+        "fecha=0000-00-00",
+        "fecha=%3Cscript%3E",
+    ] {
+        assert_eq!(selected(q, now), now, "{q}");
+    }
+    assert_eq!(selected("fecha=2024-02-29", now), date("2024-02-29"));
+}
+#[test]
+fn dst_boundaries() {
+    for (day, hours) in [("2025-09-07", 23), ("2025-04-05", 25), ("2025-06-01", 24)] {
+        let (a, b) = bounds(date(day));
+        assert_eq!((b - a).num_hours(), hours);
+    }
+}
+#[test]
+fn untrusted_text() {
+    assert_eq!(escape("<i>'\"&"), "&lt;i&gt;&#39;&quot;&amp;");
+}
+#[test]
+fn links() {
+    for link in [
+        "javascript:alert(1)",
+        "file:///home",
+        "//invalid",
+        "https://user:pass@example.org",
+        "data:text/plain,xx",
+    ] {
+        assert!(safe_link(link).is_none());
+    }
+    assert_eq!(safe_link("https://example.pjud/path").unwrap().1, true);
+    assert!(!safe_link("https://example.pjud.cl").unwrap().1);
+}
