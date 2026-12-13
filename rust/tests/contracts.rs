@@ -48,6 +48,25 @@ fn links() {
     ] {
         assert!(safe_link(link).is_none());
     }
-    assert_eq!(safe_link("https://example.pjud/path").unwrap().1, true);
+    assert!(safe_link("https://example.pjud/path").unwrap().1);
     assert!(!safe_link("https://example.pjud.cl").unwrap().1);
+}
+#[test]
+fn storage_paths() {
+    for path in [
+        "../.env",
+        "%2e%2e/private",
+        "a\\b",
+        "x?y",
+        "a//b",
+        "x\n",
+        "a/./b",
+        "",
+    ] {
+        assert!(document(path).is_none(), "{path}");
+    }
+    assert_eq!(
+        document("/doc/uno dos.docx").unwrap(),
+        ("/storage/doc/uno%20dos.docx".into(), "Word".into())
+    );
 }

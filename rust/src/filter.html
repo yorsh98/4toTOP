@@ -1,0 +1,16 @@
+<script>
+const input = document.querySelector('input[type=search]');
+input.addEventListener('input', () => {
+    const query = input.value.trim().toLocaleLowerCase('es');
+    let count = 0;
+    for (const section of document.querySelectorAll('section')) {
+        const group = section.querySelector('h2')?.textContent || '';
+        for (const row of section.querySelectorAll('li')) {
+            row.hidden = !(group + ' ' + row.textContent).toLocaleLowerCase('es').includes(query);
+            if (!row.hidden) count++;
+        }
+        section.hidden = !section.querySelector('li:not([hidden])');
+    }
+    document.querySelector('[data-fo-filter-count]').textContent = count;
+});
+</script>
