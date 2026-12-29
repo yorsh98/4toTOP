@@ -3,6 +3,7 @@
 namespace App\Conversions;
 
 use App\Models\FileConversion;
+use App\Services\DocxLanguage;
 use App\Services\LibreOffice;
 use App\Services\LibreOfficeDocxNormalizer;
 use App\Services\PdfInspector;
@@ -78,6 +79,7 @@ class PdfToWordTool extends ConversionTool
 
             $this->stage('Verificando el texto del Word', 95);
             $this->assertEditableText($converted);
+            app(DocxLanguage::class)->apply($converted);
 
             if (! rename($converted, $output)) {
                 throw new \RuntimeException('No se pudo guardar el documento Word.');

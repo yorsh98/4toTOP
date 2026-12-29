@@ -140,7 +140,8 @@ it('converts a text PDF with LibreOffice and anchors its boxes to the page', fun
         ->toContain('<w:b')
         ->toContain('relativeFrom="page"')
         ->not->toContain('relativeFrom="column"')
-        ->not->toContain('relativeFrom="paragraph"');
+        ->not->toContain('relativeFrom="paragraph"')
+        ->and(docxPart($job, 'word/styles.xml'))->toContain('<w:lang w:val="es-CL"');
     Storage::disk('local')->assertMissing("conversions/{$job->token}/converted.docx");
 });
 
@@ -161,7 +162,9 @@ it('reconstructs paragraphs with pdf2docx and moves repeated page content to the
         ->and($body)->toContain('Acta del tribunal')->toContain('Segunda pagina')->toContain('<w:b')
         ->not->toContain('w:txbxContent')
         ->not->toContain('KPXXCVKWLRX')
-        ->and(docxPart($job, 'word/footer1.xml'))->toContain('Codigo: KPXXCVKWLRX')->toContain('mso-position-vertical-relative:page');
+        ->and(docxPart($job, 'word/footer1.xml'))->toContain('Codigo: KPXXCVKWLRX')->toContain('mso-position-vertical-relative:page')
+        ->and(docxPart($job, 'word/styles.xml'))->toContain('<w:lang w:val="es-CL"')->not->toContain('w:val="en-US"')
+        ->and(docxPart($job, 'word/settings.xml'))->not->toContain('w:val="en-US"');
 })->skip(fn () => ! pdf2docxAvailable(), 'pdf2docx is not installed for CONVERSIONS_PYTHON');
 
 it('keeps the page count when the letterhead is missing from the last page', function () {
